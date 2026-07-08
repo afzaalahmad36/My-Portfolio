@@ -20,7 +20,7 @@ const experiences = [
 ];
 
 const PATH =
-  "M 300 0 C 300 100, 100 180, 100 300 C 100 420, 500 560, 500 700 C 500 840, 300 900, 300 1000";
+  "M 300 0 C 380 90, 20 160, 100 300 C 180 440, 580 520, 500 700 C 420 880, 200 860, 300 1000";
 const DOT_T = [0.22, 0.72];
 const DOT_POSITIONS = [
   { x: 100, y: 300 },
@@ -30,6 +30,7 @@ const CARD_SIDE = ["right", "left"] as const;
 
 export default function Experience() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const dotRef = useRef<SVGCircleElement>(null);
   const [visibleCards, setVisibleCards] = useState([false, false]);
@@ -40,19 +41,22 @@ export default function Experience() {
   const strokeColor = dark ? "#7c8cff" : "#1a1f3a";
 
   useEffect(() => {
-    const section = sectionRef.current;
     const pathEl = pathRef.current;
-    if (!section || !pathEl) return;
+    const svgEl = svgRef.current;
+    if (!pathEl || !svgEl) return;
 
     const len = pathEl.getTotalLength();
     pathEl.style.strokeDasharray = `${len}`;
     pathEl.style.strokeDashoffset = `${len}`;
 
     const onScroll = () => {
-      const rect = section.getBoundingClientRect();
-      const sH = section.offsetHeight;
+      const svgRect = svgEl.getBoundingClientRect();
       const vH = window.innerHeight;
-      const raw = -(rect.top - vH) / (sH + vH);
+
+      // p=0: SVG top enters the viewport bottom (svgRect.top === vH)
+      // p=1: SVG bottom reaches the viewport bottom (svgRect.top === vH - svgRect.height)
+      // So: raw = (vH - svgRect.top) / svgRect.height
+      const raw = (vH - svgRect.top) / svgRect.height;
       const p = Math.max(0, Math.min(1, raw));
 
       pathEl.style.strokeDashoffset = `${len * (1 - p)}`;
@@ -77,27 +81,12 @@ export default function Experience() {
 
   return (
     <section id="experience" ref={sectionRef} className="grid-bg relative">
-      {/* Heading */}
-      <div className="max-w-275 mx-auto px-6 md:px-12 pt-24 pb-4">
-        <h2
-          className="flex items-center gap-5 uppercase tracking-[0.18em] text-sm"
-          style={{
-            fontFamily: "'Space Mono',monospace",
-            color: "var(--text-sec)",
-          }}
-        >
-          EXPERIENCE
-          <span
-            className="flex-1 max-w-75 h-px"
-            style={{ background: "var(--border)" }}
-          />
-        </h2>
-      </div>
 
       {/* Timeline canvas */}
-      <div className="relative max-w-220 mx-auto px-6 md:px-12 pb-24">
+      <div className="relative max-w-220 mx-auto px-6 md:px-12 pb-2">
         <div className="relative w-full">
           <svg
+            ref={svgRef}
             viewBox="0 0 600 1000"
             width="100%"
             className="block overflow-visible"
@@ -125,32 +114,45 @@ export default function Experience() {
                   transition: "opacity 0.4s ease",
                 }}
               >
-                {/* Outer ring */}
+                {/* Halo — cuts the dot out from the path/grid behind it */}
                 <circle
                   cx={pos.x}
                   cy={pos.y}
                   r={22}
-                  fill="none"
+                  fill="var(--bg)"
                   stroke={strokeColor}
                   strokeWidth="1.5"
                   style={{
                     transform: visibleCards[i] ? "scale(1)" : "scale(0)",
                     transformOrigin: `${pos.x}px ${pos.y}px`,
                     transition:
-                      "transform 0.4s cubic-bezier(0.34,1.56,0.64,1), stroke 0.3s ease",
+                      "transform 0.4s cubic-bezier(0.34,1.56,0.64,1), stroke 0.3s ease, fill 0.3s ease",
                   }}
                 />
                 {/* Inner dot */}
                 <circle
                   cx={pos.x}
                   cy={pos.y}
-                  r={11}
+                  r={13}
                   fill={strokeColor}
                   style={{
                     transform: visibleCards[i] ? "scale(1)" : "scale(0)",
                     transformOrigin: `${pos.x}px ${pos.y}px`,
                     transition:
                       "transform 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.08s, fill 0.3s ease",
+                  }}
+                />
+                {/* Connector line toward the info card */}
+                <line
+                  x1={CARD_SIDE[i] === "right" ? pos.x + 24 : pos.x - 24}
+                  y1={pos.y}
+                  x2={CARD_SIDE[i] === "right" ? pos.x + 95 : pos.x - 95}
+                  y2={pos.y}
+                  stroke={strokeColor}
+                  strokeWidth="1.5"
+                  style={{
+                    opacity: visibleCards[i] ? 1 : 0,
+                    transition: "opacity 0.4s ease 0.15s, stroke 0.3s ease",
                   }}
                 />
                 {/* Year label */}

@@ -175,8 +175,8 @@ export default function Hero() {
         <div
           className="relative"
           style={{
-            width: "clamp(200px,28vw,300px)",
-            height: "clamp(200px,28vw,300px)",
+            width: "clamp(260px,34vw,380px)",
+            height: "clamp(260px,34vw,380px)",
           }}
         >
           <div
