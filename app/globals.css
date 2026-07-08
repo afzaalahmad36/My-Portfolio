@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* ── Light theme (default) ── */
+:root {
+  --bg:           #f8f8f6;
+  --bg-card:      #ffffff;
+  --bg-nav:       rgba(248,248,246,0.92);
+  --accent:       #1a1f3a;
+  --accent-rgb:   26,31,58;
+  --text-primary: #1a1f3a;
+  --text-sec:     #6b7280;
+  --text-muted:   #9ca3af;
+  --border:       rgba(26,31,58,0.10);
+  --border-str:   rgba(26,31,58,0.20);
+  --grid-col:     rgba(26,31,58,0.07);
+  --shadow:       rgba(26,31,58,0.12);
+  --path-stroke:  #1a1f3a;
+  --dot-fill:     #1a1f3a;
+  --card-info-bg: rgba(255,255,255,0.95);
+}
+
+/* ── Dark theme ── */
+.dark {
+  --bg:           #0d0f1a;
+  --bg-card:      #151929;
+  --bg-nav:       rgba(13,15,26,0.92);
+  --accent:       #7c8cff;
+  --accent-rgb:   124,140,255;
+  --text-primary: #e2e8f0;
+  --text-sec:     #94a3b8;
+  --text-muted:   #64748b;
+  --border:       rgba(124,140,255,0.12);
+  --border-str:   rgba(124,140,255,0.25);
+  --grid-col:     rgba(124,140,255,0.05);
+  --shadow:       rgba(0,0,0,0.4);
+  --path-stroke:  #7c8cff;
+  --dot-fill:     #7c8cff;
+  --card-info-bg: rgba(21,25,41,0.97);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Grid paper background */
+.grid-bg {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-col) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-col) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-str); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
