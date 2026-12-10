@@ -1,6 +1,9 @@
 "use client";
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTheme } from "./ThemeProvider";
+import { nav, site } from "@/lib/site";
 
 const SunIcon = () => (
   <svg
@@ -47,16 +50,13 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  const links = [
-    { href: "#skills", label: "Skills" },
-    { href: "#work", label: "My Work" },
-    { href: "#experience", label: "Experience" },
-    { href: "#contact", label: "Contact" },
-  ];
+  const links = nav;
+  const pathname = usePathname();
 
   return (
     <>
       <nav
+        aria-label="Primary"
         className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between h-16 px-6 md:px-16 transition-all duration-300 ${
           scrolled ? "border-b backdrop-blur-md" : "border-b border-transparent"
         }`}
@@ -66,38 +66,26 @@ export default function Navbar() {
         }}
       >
         {/* Logo */}
-        <a
-          href="#"
-          className="text-xl font-bold tracking-wider transition-opacity hover:opacity-70"
-          style={{
-            fontFamily: "'Space Mono', monospace",
-            color: "var(--accent)",
-          }}
+        <Link
+          href="/"
+          className="font-brand text-xl font-bold tracking-wider transition-opacity hover:opacity-70"
+          style={{ color: "var(--accent)" }}
         >
-          aa
-        </a>
+          {site.name}
+        </Link>
 
         {/* Desktop nav */}
         <ul className="hidden md:flex items-center gap-10">
           {links.map((l) => (
             <li key={l.href}>
-              <a
+              <Link
                 href={l.href}
-                className="text-xs uppercase tracking-widest transition-colors duration-200 hover:opacity-100"
-                style={{
-                  fontFamily: "'Space Mono', monospace",
-                  color: "var(--text-sec)",
-                  letterSpacing: "0.1em",
-                }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.color = "var(--accent)")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.color = "var(--text-sec)")
-                }
+                aria-current={pathname === l.href ? "page" : undefined}
+                className="nav-link font-brand text-xs uppercase tracking-widest"
+                style={{ letterSpacing: "0.1em" }}
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -123,6 +111,7 @@ export default function Navbar() {
             className="md:hidden flex flex-col gap-1.25 p-1 cursor-pointer"
             onClick={() => setOpen(!open)}
             aria-label="Menu"
+            aria-expanded={open}
           >
             {[0, 1, 2].map((i) => (
               <span
@@ -150,27 +139,24 @@ export default function Navbar() {
         className={`md:hidden fixed inset-0 z-40 flex flex-col items-center justify-center gap-10 transition-all duration-300 ${
           open
             ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
+            : "opacity-0 pointer-events-none invisible"
         }`}
         style={{
-          background: "var(--bg-nav)",
+          background: "var(--bg)",
           backdropFilter: "blur(16px)",
           top: 64,
         }}
       >
         {links.map((l) => (
-          <a
+          <Link
             key={l.href}
             href={l.href}
             onClick={() => setOpen(false)}
-            className="text-lg uppercase tracking-widest transition-colors duration-200"
-            style={{
-              fontFamily: "'Space Mono', monospace",
-              color: "var(--accent)",
-            }}
+            className="font-brand text-lg uppercase tracking-widest"
+            style={{ color: "var(--accent)" }}
           >
             {l.label}
-          </a>
+          </Link>
         ))}
       </div>
     </>

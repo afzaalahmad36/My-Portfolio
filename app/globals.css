@@ -70,3 +70,47 @@ body {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+
+/* ── Shared UI (CSS-only so sections can be server components) ── */
+.reveal {
+  animation: fadeInUp 0.7s ease both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(var(--accent-rgb), 0.14);
+}
+.btn-outline {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  color: var(--accent);
+  background: transparent;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.btn-outline:hover {
+  background: rgba(var(--accent-rgb), 0.08);
+  transform: translateY(-2px);
+}
+.nav-link { color: var(--text-sec); transition: color 0.2s ease; }
+.nav-link:hover, .nav-link[aria-current="page"] { color: var(--accent); }
+.font-brand { font-family: var(--font-mono), monospace; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Dark-on-dark logos (AWS, Express) */
+.dark .logo-invert-dark { filter: invert(1) hue-rotate(180deg); }

@@ -1,6 +1,7 @@
 import { Resend } from "resend";
+import { site } from "@/lib/site";
 
-const TO_EMAIL = "afzaalbd@gmail.com";
+const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? site.email;
 
 function escapeHtml(value: string) {
   return value
@@ -12,7 +13,12 @@ function escapeHtml(value: string) {
 }
 
 export async function POST(request: Request) {
-  const { name, email, subject, message } = await request.json();
+  const { name, email, subject, message, website } = await request.json().catch(() => ({}));
+
+  // Honeypot: real users never fill this hidden field.
+  if (typeof website === "string" && website.trim()) {
+    return Response.json({ success: true });
+  }
 
   if (
     typeof name !== "string" ||
@@ -41,10 +47,10 @@ export async function POST(request: Request) {
   const resend = new Resend(apiKey);
 
   const { error } = await resend.emails.send({
-    from: "Portfolio Contact <onboarding@resend.dev>",
+    from: "Qunatelyx Contact <onboarding@resend.dev>",
     to: TO_EMAIL,
     replyTo: email,
-    subject: `[Portfolio] ${subject}`,
+    subject: `[Qunatelyx] ${subject}`,
     html: `
       <p><strong>Name:</strong> ${escapeHtml(name)}</p>
       <p><strong>Email:</strong> ${escapeHtml(email)}</p>

@@ -91,7 +91,7 @@ function FloatingField({
       <span
         className="absolute right-3 bottom-2 text-[0.6rem]"
         style={{
-          fontFamily: "'Space Mono',monospace",
+          fontFamily: "var(--font-mono)",
           color: "var(--text-muted)",
         }}
       >
@@ -109,6 +109,7 @@ export default function Contact() {
     message: "",
   });
   const [consent, setConsent] = useState(false);
+  const [hp, setHp] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [toast, setToast] = useState<{
     msg: string;
@@ -135,7 +136,7 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, website: hp }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => null);
@@ -156,31 +157,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="max-w-275 mx-auto px-6 md:px-12 py-24">
-      <h2
-        className="flex items-center gap-5 uppercase tracking-[0.18em] text-sm mb-6"
-        style={{
-          fontFamily: "'Space Mono',monospace",
-          color: "var(--text-sec)",
-        }}
-      >
-        CONTACT ME
-        <span
-          className="flex-1 max-w-75 h-px"
-          style={{ background: "var(--border)" }}
-        />
-      </h2>
-
-      <p
-        className="text-[0.95rem] leading-relaxed max-w-145 mb-12"
-        style={{ color: "var(--text-sec)" }}
-      >
-        Don&apos;t hesitate to reach out with any questions or ideas. I&apos;m
-        here to listen, offer insights, and have enriching discussions. Your
-        message could spark something wonderful—let&apos;s start a dialogue!
-      </p>
-
-      <form onSubmit={handleSubmit} className="max-w-170 flex flex-col gap-6">
+    <section id="contact" aria-label="Contact form">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
         {/* Name + Email row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <FloatingField
@@ -216,6 +194,18 @@ export default function Contact() {
           setForm={setForm}
         />
 
+        {/* Honeypot: hidden from people, filled by bots */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={hp}
+          onChange={(e) => setHp(e.target.value)}
+          className="hidden"
+        />
+
         {/* Consent */}
         <div className="flex items-start gap-3">
           <button
@@ -247,7 +237,7 @@ export default function Contact() {
           disabled={status === "sending"}
           className="self-start px-8 py-3 text-xs uppercase tracking-widest rounded-sm border transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-60"
           style={{
-            fontFamily: "'Space Mono',monospace",
+            fontFamily: "var(--font-mono)",
             border: "1px solid var(--accent)",
             color: status === "sent" ? "var(--bg)" : "var(--accent)",
             background: status === "sent" ? "var(--accent)" : "transparent",
@@ -276,7 +266,7 @@ export default function Contact() {
         <div
           className="fixed bottom-8 right-8 px-6 py-3 rounded-lg text-[0.78rem] text-white z-50"
           style={{
-            fontFamily: "'Space Mono',monospace",
+            fontFamily: "var(--font-mono)",
             background: toast.type === "success" ? "var(--accent)" : "#dc2626",
             boxShadow: "0 8px 32px rgba(0,0,0,0.25)",
             animation: "fadeInUp 0.3s ease",

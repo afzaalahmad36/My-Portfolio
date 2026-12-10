@@ -1,23 +1,21 @@
-import Navbar from "@/components/Navbar";
+import Link from "next/link";
 import Hero from "@/components/Hero";
-import Skills from "@/components/Skills";
+import Services from "@/components/Services";
 import Projects from "@/components/Projects";
-import Experience from "@/components/Experience";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import Skills from "@/components/Skills";
+import CallToAction from "@/components/CallToAction";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
+      <Hero />
+      <Services />
+      <Projects limit={3} />
+      <div className="max-w-275 mx-auto px-6 md:px-12 -mt-8 pb-8">
+        <Link href="/work" className="btn-outline">All work</Link>
+      </div>
+      <Skills />
+      <CallToAction />
     </>
   );
 }
