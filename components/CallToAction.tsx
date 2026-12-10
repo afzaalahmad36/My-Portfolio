@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HireButton from "./HireButton";
 import GridBackdrop from "./GridBackdrop";
 
 export default function CallToAction() {
@@ -12,7 +13,10 @@ export default function CallToAction() {
         <p className="mb-8 max-w-145 leading-relaxed" style={{ color: "var(--text-sec)" }}>
           Tell us what you&apos;re building and we&apos;ll get back to you with a plan.
         </p>
-        <Link href="/contact" className="btn-outline">Contact us</Link>
+        <div className="flex flex-wrap gap-4">
+          <Link href="/contact" className="btn-outline">Contact us</Link>
+          <HireButton />
+        </div>
       </div>
     </section>
   );

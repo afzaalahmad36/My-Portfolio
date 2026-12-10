@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HireButton from "./HireButton";
 import GridBackdrop from "./GridBackdrop";
 import { site } from "@/lib/site";
 
@@ -35,6 +36,7 @@ export default function Hero() {
             <Link href="/work" className="btn-outline" style={{ borderColor: "var(--border-str)", color: "var(--text-sec)" }}>
               See our work
             </Link>
+            <HireButton />
           </div>
         </div>
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SectionHeading from "./SectionHeading";
 import { projects } from "@/lib/site";
 
@@ -8,9 +9,11 @@ export default function Projects({ asPage = false, limit }: { asPage?: boolean; 
       {!asPage && <SectionHeading><span id="work-heading">Selected work</span></SectionHeading>}
       <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))" }}>
         {list.map((p, i) => (
-          <article key={p.name} className="card reveal grid p-8 rounded-xl" style={{ ["--i" as string]: i, gridRow: "span 3", gridTemplateRows: "subgrid", rowGap: "1rem" }}>
+          <article key={p.name} className="card reveal relative grid p-8 rounded-xl" style={{ ["--i" as string]: i, gridRow: "span 3", gridTemplateRows: "subgrid", rowGap: "1rem" }}>
             <h3 className="font-brand font-bold text-[1.05rem]" style={{ color: "var(--text-primary)" }}>
-              {p.name}
+              <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">
+                {p.name}
+              </Link>
             </h3>
             <p className="text-[0.88rem] leading-relaxed" style={{ color: "var(--text-sec)" }}>
               {p.desc}

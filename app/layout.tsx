@@ -41,6 +41,8 @@ export const viewport: Viewport = {
   ],
 };
 
+const sameAs = [...site.sameAs, ...(site.fiverrUrl ? [site.fiverrUrl] : [])];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -53,7 +55,7 @@ const jsonLd = {
       email: site.email,
       description: site.description,
       address: { "@type": "PostalAddress", addressLocality: site.address.locality, addressCountry: site.address.country },
-      ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+      ...(sameAs.length ? { sameAs } : {}),
     },
     {
       "@type": "WebSite",

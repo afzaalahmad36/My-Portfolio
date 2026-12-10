@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import Projects from "@/components/Projects";
+import Experience from "@/components/Experience";
 import CallToAction from "@/components/CallToAction";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function WorkPage() {
         intro="A look at the platforms, dashboards and APIs we have designed and shipped."
       />
       <Projects asPage />
+      <Experience />
       <CallToAction />
     </>
   );

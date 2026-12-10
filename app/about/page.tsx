@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import SectionHeading from "@/components/SectionHeading";
+import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import CallToAction from "@/components/CallToAction";
 import { site } from "@/lib/site";
@@ -37,6 +38,7 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+      <Experience />
       <Skills />
       <CallToAction />
     </>
