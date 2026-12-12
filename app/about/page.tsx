@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import SectionHeading from "@/components/SectionHeading";
 import Experience from "@/components/Experience";
@@ -6,11 +7,11 @@ import Skills from "@/components/Skills";
 import CallToAction from "@/components/CallToAction";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About Us",
   description: `Learn about ${site.name}, a software team in ${site.address.locality}, Pakistan building scalable web applications and SaaS products.`,
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 // TODO: replace with the real company story, team and values.
 const steps = [

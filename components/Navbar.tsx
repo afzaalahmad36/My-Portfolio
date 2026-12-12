@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Logo from "./Logo";
 import { usePathname } from "next/navigation";
 import { useTheme } from "./ThemeProvider";
 import { nav, site } from "@/lib/site";
@@ -68,10 +69,10 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="font-brand text-xl font-bold tracking-wider transition-opacity hover:opacity-70"
-          style={{ color: "var(--accent)" }}
+          aria-label={`${site.name} — home`}
+          className="transition-opacity hover:opacity-80"
         >
-          {site.name}
+          <Logo />
         </Link>
 
         {/* Desktop nav */}

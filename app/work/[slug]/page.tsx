@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/PageHeader";
 import CallToAction from "@/components/CallToAction";
+import { pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { projects, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,12 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  return {
-    title: `${project.name} — Case Study`,
-    description: project.summary,
-    alternates: { canonical: `/work/${project.slug}` },
-    openGraph: { title: `${project.name} — Case Study`, description: project.summary, url: `/work/${project.slug}` },
-  };
+  return pageMeta({ title: `${project.name} — Case Study`, description: project.summary, path: `/work/${project.slug}`, images: false });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -40,7 +37,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={jsonLd} />
       <PageHeader title={project.name} intro={project.summary} />
       <div className="max-w-275 mx-auto px-6 md:px-12 py-12 grid md:grid-cols-[1fr_300px] gap-10 items-start">
         <section aria-labelledby="delivered-heading">

@@ -114,3 +114,7 @@ body {
 
 /* Dark-on-dark logos (AWS, Express) */
 .dark .logo-invert-dark { filter: invert(1) hue-rotate(180deg); }
+
+/* Logo gradient stops (theme-aware) */
+:root { --logo-a: #3a4690; --logo-b: #1a1f3a; }
+.dark { --logo-a: #a5b0ff; --logo-b: #6674ff; }

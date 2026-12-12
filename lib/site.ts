@@ -12,6 +12,19 @@ export const site = {
     "Qunatelyx builds scalable web applications, SaaS platforms and APIs with React, Next.js, Node.js, NestJS and MongoDB — from first prototype to production.",
   email: "afzaalbd@gmail.com", // TODO: replace with a company address
   locale: "en_US",
+  keywords: [
+    "custom software development",
+    "SaaS development",
+    "web application development",
+    "Next.js development",
+    "React development",
+    "Node.js backend development",
+    "NestJS development",
+    "MongoDB",
+    "API development",
+  ],
+  knowsAbout: ["Next.js", "React", "Node.js", "NestJS", "TypeScript", "MongoDB", "AWS", "SaaS architecture"],
+  logo: "/icon-512.png",
   address: { locality: "Faisalabad", country: "PK" },
   // Set NEXT_PUBLIC_FIVERR_URL to your Fiverr profile/gig URL to show "Hire us on Fiverr" buttons.
   fiverrUrl: process.env.NEXT_PUBLIC_FIVERR_URL ?? "",
