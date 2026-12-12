@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { projects, site } from "@/lib/site";
 
+// Set at build/deploy time; pages are static so this is when content last shipped.
+const lastModified = new Date();
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "", priority: 1 },
@@ -12,7 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return routes.map((r) => ({
     url: `${site.url}${r.path}`,
-    changeFrequency: "monthly",
+    lastModified,
+    changeFrequency: r.path === "" || r.path === "/work" ? "weekly" : "monthly",
     priority: r.priority,
   }));
 }

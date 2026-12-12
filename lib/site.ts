@@ -6,7 +6,7 @@
 export const site = {
   name: "Qunatelyx",
   // TODO: confirm production domain. Override with NEXT_PUBLIC_SITE_URL.
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://qunatelyx.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://qunatelyx.com").replace(/\/$/, ""),
   tagline: "Custom software, SaaS and web application development",
   description:
     "Qunatelyx builds scalable web applications, SaaS platforms and APIs with React, Next.js, Node.js, NestJS and MongoDB — from first prototype to production.",

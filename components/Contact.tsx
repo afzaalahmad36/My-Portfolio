@@ -128,7 +128,7 @@ export default function Contact() {
       return;
     }
     if (!consent) {
-      showToast("Please accept the privacy policy.", "error");
+      showToast("Please tick the consent box so we can reply to your inquiry.", "error");
       return;
     }
     setStatus("sending");
@@ -208,27 +208,22 @@ export default function Contact() {
 
         {/* Consent */}
         <div className="flex items-start gap-3">
-          <button
-            type="button"
-            onClick={() => setConsent(!consent)}
-            className="mt-0.5 w-4.5 h-4.5 min-w-4.5 rounded flex items-center justify-center shrink-0 border transition-all duration-200"
-            style={{
-              background: consent ? "var(--accent)" : "var(--bg-card)",
-              borderColor: "var(--border-str)",
-            }}
-          >
-            {consent && (
-              <span className="text-white text-xs leading-none">✓</span>
-            )}
-          </button>
-          <p
+          <input
+            id="consent"
+            type="checkbox"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            className="mt-0.5 w-4.5 h-4.5 shrink-0 cursor-pointer"
+            style={{ accentColor: "var(--accent)" }}
+          />
+          <label
+            htmlFor="consent"
             className="text-[0.78rem] leading-relaxed cursor-pointer"
             style={{ color: "var(--text-sec)" }}
-            onClick={() => setConsent(!consent)}
           >
             I agree to let my message and contact details be used solely to
             respond to this inquiry.
-          </p>
+          </label>
         </div>
 
         {/* Submit */}

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { renderOg } from "./og";
-import { projects } from "./site";
+import { projects, site } from "./site";
 
 type Params = { params: Promise<{ slug: string }> | { slug: string } };
 
@@ -18,7 +18,7 @@ export async function caseOgMetadata({ params }: Params) {
   return [
     {
       id: "card",
-      alt: project ? `${project.name} — case study by Qunatelyx` : "Qunatelyx case study",
+      alt: project ? `${project.name} — case study by ${site.name}` : `${site.name} case study`,
       size: caseOgSize,
       contentType: caseOgContentType,
     },

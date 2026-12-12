@@ -53,6 +53,7 @@ export default function Navbar() {
 
   const links = nav;
   const pathname = usePathname();
+  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
 
   return (
     <>
@@ -81,7 +82,7 @@ export default function Navbar() {
             <li key={l.href}>
               <Link
                 href={l.href}
-                aria-current={pathname === l.href ? "page" : undefined}
+                aria-current={isActive(l.href) ? "page" : undefined}
                 className="nav-link font-brand text-xs uppercase tracking-widest"
                 style={{ letterSpacing: "0.1em" }}
               >
@@ -113,6 +114,7 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             aria-label="Menu"
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             {[0, 1, 2].map((i) => (
               <span
@@ -137,6 +139,7 @@ export default function Navbar() {
 
       {/* Mobile overlay */}
       <div
+        id="mobile-menu"
         className={`md:hidden fixed inset-0 z-40 flex flex-col items-center justify-center gap-10 transition-all duration-300 ${
           open
             ? "opacity-100 pointer-events-auto"
@@ -153,6 +156,7 @@ export default function Navbar() {
             key={l.href}
             href={l.href}
             onClick={() => setOpen(false)}
+            aria-current={isActive(l.href) ? "page" : undefined}
             className="font-brand text-lg uppercase tracking-widest"
             style={{ color: "var(--accent)" }}
           >
